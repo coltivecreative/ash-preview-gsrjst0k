@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Request Service | All Seasons HVAC | Ridgefield, NJ</title>
+<meta name="description" content="Tell us about your place and what you need help with. Heating, cooling, ductwork and refrigeration across North Jersey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b2333;--navy:#16226b;--accent:#ea6a1c;--ink:#0c1433;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.06);--c:#ff8a3a;
+  --wide:"Archivo",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:#fff;line-height:1.5;font-size:17px;min-height:100vh}
+a{color:inherit}
+.page{display:grid;grid-template-columns:44% 56%;min-height:100vh}
+
+/* left: photo panel */
+.side{position:sticky;top:0;height:100vh;overflow:hidden;padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between}
+.side img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(var(--gs,1)) saturate(var(--sat,1)) contrast(var(--ct,1)) brightness(var(--br,.55));transition:filter 1s ease}
+.side::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,35,51,.55),rgba(27,35,51,.15) 40%,rgba(27,35,51,.92)),linear-gradient(90deg,transparent 60%,var(--bg))}
+.side>*:not(img){position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 900 1.2rem var(--wide);font-stretch:118%}
+.brand svg{width:40px;height:40px}.brand span{color:#ff7a3d}
+.side h1{font:italic 900 clamp(2.4rem,4.4vw,4rem)/1 var(--wide);font-stretch:112%;margin-bottom:22px}
+.side h1 em{color:var(--c);font-style:italic;transition:color .8s}
+.side ul{list-style:none;display:grid;gap:10px;color:rgba(255,255,255,.85)}
+.side li::before{content:"✓";color:var(--c);font-weight:700;margin-right:10px;transition:color .8s}
+.talk{color:rgba(255,255,255,.65)}.talk a{color:#fff;font-weight:700;text-decoration:none}
+
+/* right: the questions */
+.main{padding:64px 7vw 80px;display:flex;flex-direction:column;justify-content:center}
+.prog{height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:25%;border-radius:5px;background:linear-gradient(90deg,#408cff,#7cc4ff 22%,#ffce6e 50%,#ff8a3a 74%,#e8331e);background-size:400% 100%;transition:width .5s cubic-bezier(.2,.8,.2,1),background-size .5s cubic-bezier(.2,.8,.2,1)}
+.stepname{font:700 .78rem var(--wide);font-stretch:125%;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.step{display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font:italic 900 clamp(2rem,3.6vw,3rem)/1.05 var(--wide);font-stretch:112%;margin:14px 0 10px}
+.sub{color:rgba(255,255,255,.6);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{all:unset;cursor:pointer;display:block;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:18px 20px;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.opt b{display:block;font-family:var(--wide);font-stretch:110%;font-size:1.05rem}
+.opt span{font-size:.88rem;color:rgba(255,255,255,.55)}
+.opt.sel{border-color:#fff;box-shadow:inset 0 0 0 1px #fff;background:rgba(255,255,255,.07)}
+.opt:focus-visible,.chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.group{margin-bottom:20px}
+.group h3{font:700 .76rem var(--wide);font-stretch:125%;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.group h3 i{width:8px;height:8px;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.95rem;transition:all .2s}
+.chip:hover{border-color:rgba(255,255,255,.45)}
+.chip.sel{border-color:#fff;box-shadow:inset 0 0 0 1px #fff;background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.chip[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.btn{all:unset;cursor:pointer;font:700 .9rem var(--wide);font-stretch:118%;letter-spacing:.06em;text-transform:uppercase;padding:15px 24px;border-radius:999px;transition:transform .2s,opacity .2s}
+.btn.back{box-shadow:inset 0 0 0 1.5px var(--line);color:rgba(255,255,255,.8)}
+.btn.go{background:var(--accent);color:#fff;box-shadow:0 10px 30px rgba(255,140,60,.3)}
+.btn.go[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn:not([disabled]):hover{transform:translateY(-2px)}
+.err{color:#ff9b7a;font-size:.9rem;margin-top:10px;min-height:1.3em}
+.urgent{display:none;margin-top:18px;border-radius:16px;padding:16px 20px;background:rgba(232,58,30,.14);border:1.5px solid rgba(232,58,30,.6)}
+.urgent.on{display:block}
+.urgent a{font:900 1.4rem var(--wide);font-stretch:110%;color:#fff;text-decoration:none;display:block;margin-top:4px}
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.7)}
+input,textarea{font:inherit;color:#fff;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px}
+input:focus,textarea:focus{outline:none;border-color:var(--c)}
+.recap{border:1.5px solid var(--line);border-radius:16px;padding:20px;margin:20px 0;display:grid;gap:8px;font-size:.95rem}
+.recap div{display:flex;gap:12px}.recap dt{min-width:110px;color:rgba(255,255,255,.5)}
+.note{font-size:.85rem;color:rgba(255,255,255,.45);margin-top:14px}
+@media (max-width:900px){
+  .page{grid-template-columns:1fr}
+  .side{position:relative;height:auto;min-height:0;padding:22px 5vw 28px;gap:28px}
+  .side h1{font-size:2rem;margin-bottom:12px}
+  .side ul,.talk{display:none}
+  .main{padding:30px 5vw 60px;justify-content:flex-start}
+  .grid,.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.step{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <img class="bg" src="img/vans.jpg" alt="">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"></svg>All Seasons <span>HVAC</span></a>
+    <div>
+      <h1>Tell us what's going on. <em>We'll call you back.</em></h1>
+      <ul>
+        <li>Homes, apartments, offices and businesses</li>
+        <li>Heating, cooling, ductwork and refrigeration</li>
+        <li>Our own sheet metal shop in Ridgefield</li>
+      </ul>
+    </div>
+    <p class="talk">Rather talk? <a href="tel:+12019366886">201-936-6886</a></p>
+  </aside>
+
+  <main class="main">
+    <div class="prog"><i id="prog"></i></div>
+    <div class="stepname" id="stepname">Step 1 of 4 &middot; Your place</div>
+
+    <!-- 1. property -->
+    <section class="step on" data-step="1">
+      <h2>What kind of place is it?</h2>
+      <p class="sub">Pick one. It helps us send the right crew.</p>
+      <div class="grid" id="props">
+        <button class="opt" data-v="home"><b>Home</b><span>House, townhouse</span></button>
+        <button class="opt" data-v="apartment"><b>Apartment or condo</b><span>Owner, renter or landlord</span></button>
+        <button class="opt" data-v="office"><b>Office or studio</b><span>Suites, studios, small offices</span></button>
+        <button class="opt" data-v="restaurant"><b>Restaurant or retail</b><span>Kitchens, shops, salons</span></button>
+        <button class="opt" data-v="commercial"><b>Commercial building</b><span>Rooftops, build-outs, warehouses</span></button>
+        <button class="opt" data-v="other"><b>Something else</b><span>Tell us in the notes</span></button>
+      </div>
+      <div class="nav"><a class="btn back" href="index.html">&larr; Website</a></div>
+    </section>
+
+    <!-- 2. what they need -->
+    <section class="step" data-step="2">
+      <h2>What do you need help with?</h2>
+      <p class="sub">Pick everything that applies.</p>
+      <div id="needs">
+        <div class="group"><h3><i style="background:#ff8a3a"></i>Heating</h3><div class="chips">
+          <button class="chip">Furnace</button><button class="chip">Boiler</button><button class="chip">Central heating</button>
+          <button class="chip">Heat pump</button><button class="chip">Radiators or baseboard heat</button><button class="chip">No heat right now</button>
+        </div></div>
+        <div class="group"><h3><i style="background:#7cc4ff"></i>Cooling</h3><div class="chips">
+          <button class="chip">Central air</button><button class="chip">Ductless mini-split</button><button class="chip" data-for="biz">Rooftop unit</button>
+          <button class="chip">AC not cooling</button>
+        </div></div>
+        <div class="group"><h3><i style="background:#c9d3df"></i>Air &amp; ductwork</h3><div class="chips">
+          <button class="chip">New ductwork</button><button class="chip">Duct repair or leaks</button><button class="chip">Ventilation</button>
+          <button class="chip" data-for="kitchen">Kitchen exhaust hood</button><button class="chip" data-for="kitchen">Make-up air</button>
+        </div></div>
+        <div class="group" data-for="kitchen"><h3><i style="background:#9fe0e6"></i>Refrigeration</h3><div class="chips">
+          <button class="chip">Walk-in cooler or freezer</button><button class="chip">Reach-in or display cases</button>
+        </div></div>
+        <div class="group"><h3><i style="background:#fff"></i>Other</h3><div class="chips">
+          <button class="chip">Thermostat</button><button class="chip">Tune-up or maintenance</button><button class="chip">Not sure, something feels off</button>
+        </div></div>
+      </div>
+      <div class="err" id="err2"></div>
+      <div class="nav"><button class="btn back" data-back>&larr; Back</button><button class="btn go" data-next="2">Continue &rarr;</button></div>
+    </section>
+
+    <!-- 3. situation + timing -->
+    <section class="step" data-step="3">
+      <h2>What's going on, and how soon?</h2>
+      <p class="sub">So we know whether to come today or plan a visit.</p>
+      <div class="group"><h3>The system is</h3><div class="chips" id="sit">
+        <button class="chip">Not working at all</button><button class="chip">Working, but not right</button>
+        <button class="chip">Old and needs replacing</button><button class="chip">Not there yet, new install</button><button class="chip">Fine, due for a tune-up</button>
+      </div></div>
+      <div class="group"><h3>We need someone</h3><div class="chips" id="when">
+        <button class="chip" data-urgent>Today, it's urgent</button><button class="chip">This week</button>
+        <button class="chip">This month</button><button class="chip">Just getting prices</button>
+      </div></div>
+      <div class="urgent" id="urgent">No heat or no cooling right now? Calling is fastest.<a href="tel:+12019366886">Call 201-936-6886</a></div>
+      <div class="err" id="err3"></div>
+      <div class="nav"><button class="btn back" data-back>&larr; Back</button><button class="btn go" data-next="3">Continue &rarr;</button></div>
+    </section>
+
+    <!-- 4. contact -->
+    <section class="step" data-step="4">
+      <h2>Where should we call you?</h2>
+      <p class="sub">We'll reach out to set up a time. No spam, ever.</p>
+      <form id="form" novalidate>
+        <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
+        <div class="two"><label>Town or ZIP<input name="town" autocomplete="postal-code" required></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label></div>
+        <div class="group" style="margin:4px 0 0"><h3>Best time to call</h3><div class="chips" id="time">
+          <button type="button" class="chip">Morning</button><button type="button" class="chip">Afternoon</button><button type="button" class="chip">Evening</button><button type="button" class="chip">Anytime</button>
+        </div></div>
+        <label>Anything else? (model, age of the system, what you hear or smell)<textarea name="notes" rows="3"></textarea></label>
+        <div class="err" id="err4"></div>
+        <div class="nav"><button type="button" class="btn back" data-back>&larr; Back</button><button class="btn go" type="submit">Send request &rarr;</button></div>
+      </form>
+    </section>
+
+    <!-- done -->
+    <section class="step" data-step="5">
+      <h2>Got it. We'll call you soon.</h2>
+      <p class="sub">Here's what you sent. If it's urgent, call the shop at <a href="tel:+12019366886" style="font-weight:700">201-936-6886</a>.</p>
+      <dl class="recap" id="recap"></dl>
+      <a class="btn back" href="index.html">&larr; Back to the website</a>
+      <p class="note">Preview only: nothing was sent. On the live site this request is saved and goes straight to the shop.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* logo mark (same as the homepage) */
+  const blues=['#1c2470','#3546a8','#7f8fd6'], reds=['#9e2a24','#d8402c','#ee6b4f'];
+  document.querySelectorAll('svg.mark').forEach(svg=>{
+    const cx=50,cy=64;let h='';
+    for(let i=0;i<3;i++){const r=30-i*8;
+      h+=`<path stroke="${blues[i]}" d="M${cx-r*.5} ${cy-r*1.55} C${cx-r*1.2} ${cy-r*.7} ${cx-r*1.12} ${cy+r} ${cx} ${cy+r}"/>`;
+      h+=`<path stroke="${reds[i]}" d="M${cx} ${cy+r} C${cx+r*1.12} ${cy+r} ${cx+r*1.2} ${cy-r*.8} ${cx+r*.45} ${cy-r*1.9}"/>`;}
+    h+=`<path stroke="#bfe6f3" d="M${cx} ${cy+6} C${cx-7} ${cy+6} ${cx-7} ${cy-6} ${cx-2} ${cy-14}"/><path stroke="#f7b3a3" d="M${cx} ${cy+6} C${cx+7} ${cy+6} ${cx+7} ${cy-8} ${cx+2} ${cy-18}"/><path stroke="#c9d3df" d="M${cx} ${cy+4} L${cx} ${cy-34}"/>`;
+    svg.innerHTML=`<g transform="rotate(9 50 62)" fill="none" stroke-width="5" stroke-linecap="round">${h}</g>`;
+  });
+
+  /* the van photo goes from black & white to its real colours as they move through the steps */
+  const NAMES=['Your place','What you need','Timing','Contact','Sent'];
+  const data={property:'',needs:[],situation:'',when:'',time:''};
+  const q=new URLSearchParams(location.search);
+  data.source=['utm_source','utm_campaign','fbclid','gclid'].map(k=>q.get(k)&&k+'='+q.get(k)).filter(Boolean).join('&')||'direct';
+  let step=1;
+
+  function show(n){
+    step=n;
+    document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
+    const w=Math.min(100,n*25); $('prog').style.width=w+'%'; $('prog').style.backgroundSize=(10000/w)+'% 100%';
+    $('stepname').textContent=n<5?`Step ${n} of 4 · ${NAMES[n-1]}`:'Done';
+    const f=(n-1)/4;   // 0 on step 1, 1 when sent
+    document.documentElement.style.setProperty('--gs',(1-f).toFixed(2));
+    document.documentElement.style.setProperty('--br',(.55+f*.3).toFixed(2));
+    document.documentElement.style.setProperty('--sat',(1+f*f*.6).toFixed(2));   // extra colour kicks in near the end
+    document.documentElement.style.setProperty('--ct',(1+f*.12).toFixed(2));
+    if(n>1) scrollTo({top:document.querySelector('.main').offsetTop-10,behavior:reduce?'auto':'smooth'});
+  }
+
+  /* step 1: one tap moves on */
+  const BIZ=['office','restaurant','commercial','other'], KITCHEN=['restaurant','commercial','other'];
+  function pickProperty(v){
+    data.property=v;
+    document.querySelectorAll('#props .opt').forEach(o=>o.classList.toggle('sel',o.dataset.v===v));
+    // only show what fits the place: no exhaust hoods or walk-ins for an apartment
+    document.querySelectorAll('#needs [data-for]').forEach(el=>{
+      const ok=el.dataset.for==='biz'?BIZ.includes(v):KITCHEN.includes(v);
+      el.hidden=!ok; if(!ok) el.querySelectorAll('.chip.sel').forEach(c=>c.classList.remove('sel'));
+      if(!ok && el.classList.contains('chip')) el.classList.remove('sel');
+    });
+  }
+  document.querySelectorAll('#props .opt').forEach(o=>o.addEventListener('click',()=>{pickProperty(o.dataset.v);setTimeout(()=>show(2),reduce?0:220);}));
+
+  /* chips: multi-select in step 2, single-select elsewhere */
+  document.querySelectorAll('#needs .chip').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('sel');$('err2').textContent='';}));
+  function single(id,key,after){
+    document.querySelectorAll(`#${id} .chip`).forEach(c=>c.addEventListener('click',()=>{
+      document.querySelectorAll(`#${id} .chip`).forEach(x=>x.classList.toggle('sel',x===c));
+      data[key]=c.textContent; if(after) after(c); $('err3').textContent='';
+    }));
+  }
+  single('sit','situation'); single('time','time');
+  single('when','when',c=>$('urgent').classList.toggle('on','urgent' in c.dataset));
+
+  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(step-1)));
+  document.querySelector('[data-next="2"]').addEventListener('click',()=>{
+    data.needs=[...document.querySelectorAll('#needs .chip.sel')].map(c=>c.textContent);
+    if(!data.needs.length){$('err2').textContent='Pick at least one, or choose "Not sure, something feels off".';return;}
+    show(3);
+  });
+  document.querySelector('[data-next="3"]').addEventListener('click',()=>{
+    if(!data.situation||!data.when){$('err3').textContent='Pick one answer in each row.';return;}
+    show(4);
+  });
+
+  $('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=new FormData(e.target);
+    for(const k of ['name','phone','town']) if(!String(f.get(k)||'').trim()){$('err4').textContent='Please add your name, phone and town.';return;}
+    if(String(f.get('phone')).replace(/\D/g,'').length<10){$('err4').textContent='That phone number looks short.';return;}
+    Object.assign(data,Object.fromEntries(f));
+    const label={home:'Home',apartment:'Apartment or condo',office:'Office or studio',restaurant:'Restaurant or retail',commercial:'Commercial building',other:'Something else'};
+    const rows=[['Place',label[data.property]],['Needs',data.needs.join(', ')],['System',data.situation],['When',data.when],['Name',data.name],['Phone',data.phone],['Town',data.town],['Best time',data.time||'Anytime']];
+    if(data.notes) rows.push(['Notes',data.notes]);
+    $('recap').innerHTML='';
+    rows.forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML='<dt></dt><dd></dd>';d.firstChild.textContent=k;d.lastChild.textContent=v;$('recap').appendChild(d);});
+    // live site: save `data` (with data.source) to the leads table, then alert the shop
+    show(5);
+  });
+
+  /* deep links from the homepage: estimate.html?p=home jumps straight to step 2 */
+  const p=q.get('p');
+  if(p && document.querySelector(`#props [data-v="${CSS.escape(p)}"]`)){pickProperty(p);show(2);} else {pickProperty('other');data.property='';document.querySelectorAll('#props .opt').forEach(o=>o.classList.remove('sel'));show(1);}
+})();
+</script>
+</body>
+</html>
