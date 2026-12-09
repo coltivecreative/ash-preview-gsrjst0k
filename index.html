@@ -70,8 +70,6 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:#fff;box-shadow:0 1
 .hero .lead{font-size:1.1rem;max-width:32em;margin:20px 0 28px;color:rgba(255,255,255,.76)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn.line{color:#fff}
-.facts{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap;font-size:.88rem;color:rgba(255,255,255,.62)}
-.facts b{display:block;font-family:var(--wide);font-stretch:118%;font-size:1rem;color:#fff}
 /* temperature levels: colours switch by class only when a threshold is crossed */
 .hero{--lv:#5b9bff}
 .hero[data-lv="1"]{--lv:#ffc35a}
@@ -121,7 +119,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:#fff;box-shadow:0 1
   .hero h1{font-size:clamp(1.9rem,8.4vw,2.6rem)}
   .hero .lead{font-size:1rem;margin:12px 0 0}
   .status{margin-bottom:12px}
-  .facts,.hint{display:none}
+  .hint{display:none}
   .cta{position:absolute;left:4vw;right:4vw;bottom:92px;justify-content:center;flex-wrap:nowrap;gap:10px}
   .hero .cta .btn{padding:13px 16px;font-size:.95rem}
   .dialwrap{width:min(66vw,35svh)}
@@ -129,29 +127,26 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:#fff;box-shadow:0 1
 @media (max-width:900px) and (max-height:760px){.hero .lead{display:none}}
 @media (min-width:901px){.hero-grid > div:first-child{position:relative;z-index:2;will-change:transform}}
 
-/* ---------- ticker (pure CSS) ---------- */
-.ticker{background:var(--navy);color:#fff;overflow:hidden;padding:18px 0;border-bottom:3px solid var(--orange)}
-.ticker .row{display:flex;width:max-content;animation:tick 40s linear infinite;will-change:transform}
-.ticker span{display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:.04em}
-.ticker span::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--orange)}
-@keyframes tick{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
-section.s{padding:110px 0;scroll-margin-top:60px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+section.s{padding:96px 0;scroll-margin-top:60px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px;flex-wrap:wrap}
 .head h2{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:900;font-style:italic;color:var(--navy);max-width:14em;margin-top:12px}
-.head p{max-width:30em;color:var(--muted)}
 [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 [data-reveal].in{opacity:1;transform:none}
 
-/* why us */
-.why{background:var(--mist)}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border-radius:22px;padding:30px;box-shadow:0 20px 40px -30px rgba(11,22,48,.35)}
-.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(241,90,36,.1);color:var(--orange);margin-bottom:18px}
-.card h3{font-size:1.3rem;font-weight:800;color:var(--navy);margin-bottom:8px}
-.card p{color:var(--muted)}
-.big{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:3rem;line-height:1;color:var(--orange);margin-bottom:6px}
+/* why us: 25+ years up front */
+.why{background:var(--mist);padding-top:70px}
+.why-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.yr{display:flex;align-items:center;gap:18px;margin:16px 0 18px}
+.yr b{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:clamp(5.2rem,11vw,9rem);line-height:.82;letter-spacing:-.035em;color:var(--orange)}
+.yr span{font-family:var(--wide);font-stretch:118%;font-weight:800;font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.08;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}
+.why h2{font-size:clamp(1.6rem,2.9vw,2.4rem);font-weight:900;font-style:italic;color:var(--navy);max-width:14em}
+.points{list-style:none;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 20px 40px -30px rgba(11,22,48,.35)}
+.points .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(241,90,36,.1);color:var(--orange)}
+.points h3{font-size:1.12rem;font-weight:800;color:var(--navy);margin-bottom:3px}
+.points p{color:var(--muted);font-size:.95rem}
 
 /* services */
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -163,70 +158,23 @@ section.s{padding:110px 0;scroll-margin-top:60px}
 .svc p{font-size:.94rem;color:var(--muted)}
 .svc.feat{background:var(--navy);border-color:var(--navy);color:#fff}
 .svc.feat h3,.svc.feat .ic{color:#fff}.svc.feat p{color:#c6d0e6}.svc.feat .n{color:#ffb08f}
-.center{text-align:center;margin-top:40px}
-
-/* shop reel */
-.shop{background:var(--night);color:#fff;overflow:hidden}
-.shop .head h2{color:#fff}.shop .head p{color:#b9c3d8}
-.arrows{display:flex;gap:10px}
-.arrows button{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:background .2s}
-.arrows button:hover{background:var(--orange);box-shadow:none}
-.reel{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.reel.drag{cursor:grabbing}
-.track{display:flex;gap:22px;width:max-content;padding-left:4vw;will-change:transform}
-.slide{width:min(380px,74vw);flex:none}
-.slide figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#1a2336}
-.slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.slide .n{position:absolute;left:14px;top:14px;font-family:var(--wide);font-weight:800;font-size:.8rem;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:999px}
-.slide h3{font-size:1.15rem;font-weight:800;margin:16px 0 4px}
-.slide p{color:#b9c3d8;font-size:.95rem}
-.reel-bar{width:min(1180px,92vw);margin:36px auto 0;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
-.reel-bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#5b9bff,var(--orange));will-change:transform}
-
-/* how it works */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;counter-reset:st}
-.steps::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--mist2) 0 10px,transparent 10px 18px)}
-.step{position:relative;text-align:center;padding:0 10px}
-.step .dot{width:68px;height:68px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 2px var(--orange);font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:1.4rem;color:var(--orange)}
-.step:nth-child(1) .dot{box-shadow:inset 0 0 0 2px #5b9bff;color:#3b7be6}
-.step:nth-child(2) .dot{box-shadow:inset 0 0 0 2px #f0a43a;color:#d9861a}
-.step h3{font-size:1.25rem;font-weight:800;color:var(--navy);margin-bottom:8px}
-.step p{color:var(--muted)}
-
-/* about */
-.about{background:var(--mist)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about figure{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(11,22,48,.6)}
-.about figure img{width:100%;aspect-ratio:1;object-fit:cover}
-.about h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;font-style:italic;color:var(--navy);margin:12px 0 18px}
-.about p{color:var(--muted);margin-bottom:14px}
-.values{display:grid;gap:12px;margin-top:24px}
-.values div{background:#fff;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
-.values i{width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--orange)}
-.values b{display:block;font-family:var(--wide);font-stretch:112%;color:var(--navy)}
-.values span{font-size:.95rem;color:var(--muted)}
-.values p{margin:0}
 
 /* areas */
-.areas{background:linear-gradient(135deg,var(--navy),var(--slate));color:#fff;position:relative;overflow:hidden}
-.areas .bgmark{position:absolute;right:-60px;bottom:-80px;width:420px;opacity:.08;pointer-events:none}
-.areas-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;position:relative}
-.areas h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;font-style:italic;margin:12px 0 16px}
-.areas p{color:#c6d0e6}
-.towns{display:flex;flex-wrap:wrap;gap:12px}
-.towns span{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:13px 20px;border-radius:999px;font-weight:600}
+.areas{background:linear-gradient(135deg,var(--navy),var(--slate));color:#fff;position:relative;overflow:hidden;padding:80px 0}
+.areas .bgmark{position:absolute;right:-60px;bottom:-80px;width:380px;opacity:.08;pointer-events:none}
+.areas-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center;position:relative}
+.areas h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:900;font-style:italic;margin-top:12px}
+.towns{display:flex;flex-wrap:wrap;gap:10px}
+.towns span{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:11px 18px;border-radius:999px;font-weight:600}
 .towns span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(241,90,36,.25)}
-.areas .more{margin-top:22px;color:#c6d0e6}.areas .more a{color:#fff;font-weight:700}
+.areas .more{margin-top:18px;color:#c6d0e6}.areas .more a{color:#fff;font-weight:700}
 
 /* gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:14px}
 .gallery button{all:unset;cursor:zoom-in;border-radius:16px;overflow:hidden;position:relative;background:var(--mist2)}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gallery button:hover img{transform:scale(1.05)}
 .gallery span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;color:var(--navy)}
-.gallery .tall{grid-row:span 2}.gallery .wide{grid-column:span 2}
-.socials{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-weight:700}
-.socials a{color:var(--navy);text-decoration:none}.socials a:hover{color:var(--orange)}
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,860px);margin:auto}
 dialog::backdrop{background:rgba(6,10,22,.88)}
 dialog img{border-radius:16px;width:100%;max-height:82vh;object-fit:contain}
@@ -241,32 +189,8 @@ dialog p{color:#fff;text-align:center;margin-top:12px;font-weight:600}
 .rev .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy)}
 .rev .who i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--navy);color:#fff;font-family:var(--wide)}
 
-/* faq */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
-.faq h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;font-style:italic;color:var(--navy);margin:12px 0 16px}
-.faq p.lead{color:var(--muted);margin-bottom:24px}
-details{border-bottom:1.5px solid var(--mist2)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-family:var(--wide);font-stretch:110%;font-weight:800;font-size:1.15rem;color:var(--navy)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.6rem;font-weight:400;color:var(--orange);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 22px;color:var(--muted);max-width:40em}
 
-/* contact */
-.contact{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
-.contact h2{font-size:clamp(2.1rem,4.4vw,3.6rem);font-weight:900;font-style:italic;margin:12px 0 18px}
-.contact p{color:#b9c3d8}
-.phone{display:block;font-family:var(--wide);font-weight:900;font-stretch:110%;font-size:clamp(2rem,4vw,3rem);color:#fff;text-decoration:none;margin:24px 0 6px}
-.phone:hover{color:var(--orange)}
-.mail{color:#fff;font-weight:600}
-.startbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:30px}
-.startbox h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:900;font-style:italic;margin:10px 0 20px}
-.pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pcards a{display:block;text-decoration:none;background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;transition:transform .2s,box-shadow .2s}
-.pcards a:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--orange)}
-.pcards b{display:block;font-family:var(--wide);font-stretch:112%;color:var(--navy)}
-.pcards span{font-size:.86rem;color:var(--muted)}
+/* footer, with one closing call to action */
 
 footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -276,6 +200,11 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
 .foot a{color:#c6d0e6;text-decoration:none}.foot a:hover{color:#fff}
 .foot ul{list-style:none;display:grid;gap:6px}
 .legal{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.endcta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.endcta h2{color:#fff;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;font-style:italic}
+.endcta .ebtns{display:flex;gap:10px;flex-wrap:wrap}
+.endcta .btn.line{color:#fff}
 
 /* season rail (desktop) */
 .rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--wide);font-weight:800;font-size:.8rem;color:var(--navy);background:#fff;padding:14px 6px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(11,22,48,.4);transition:opacity .4s}
@@ -294,20 +223,31 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
 }
 
 @media (max-width:1000px){
+  .why-grid,.areas-grid{grid-template-columns:1fr;gap:30px}
+  .rev-grid{grid-template-columns:1fr}
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .why-grid,.rev-grid{grid-template-columns:1fr}
-  .about-grid,.areas-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
   .foot{grid-template-columns:1fr}
 }
 @media (max-width:700px){
-  section.s{padding:80px 0}
-  .svc-grid,.pcards{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;gap:34px}.steps::before{display:none}
+  section.s{padding:64px 0}
+  .why{padding-top:48px}
+  .areas{padding:60px 0}
+  .head{margin-bottom:28px}
+  .svc-grid{gap:10px}
+  .svc{padding:16px;gap:6px;border-radius:16px}
+  .svc .n{display:none}
+  .svc h3{font-size:1rem}
+  .svc p{font-size:.86rem;line-height:1.45}
+  .points li{padding:16px;gap:14px}
+  .towns{gap:8px}.towns span{padding:9px 14px;font-size:.93rem;gap:8px}
+  .gallery{grid-auto-rows:150px;gap:10px}
+  .rev-grid{gap:14px}.rev{padding:22px}
+  .endcta .ebtns{width:100%}.endcta .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){
   [data-reveal]{opacity:1;transform:none}
-  .ticker .row,.hero-wave .wv,.hint span::after{animation:none}
+  .hero-wave .wv,.hint span::after{animation:none}
 }
 </style>
 </head>
@@ -317,7 +257,7 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="All Seasons HVAC and Home Improvements, home"><img src="img/logo-mark.png" width="46" height="46" alt=""><span class="wm">All Seasons <b>Hvac</b></span></a>
-    <ul><li><a href="#services">Services</a></li><li><a href="#shop">Our Shop</a></li><li><a href="#about">About</a></li><li><a href="#work">Our Work</a></li><li><a href="#reviews">Reviews</a></li></ul>
+    <ul><li><a href="#why">Why Us</a></li><li><a href="#services">Services</a></li><li><a href="#areas">Areas</a></li><li><a href="#work">Our Work</a></li><li><a href="#reviews">Reviews</a></li></ul>
     <div class="acts">
       <a class="tel" href="tel:+12019366886">(201) 936-6886</a>
       <a class="btn hot est" href="estimate.html">Free Estimate</a>
@@ -335,15 +275,10 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
       <div>
         <div class="status"><i></i><span id="sText">Too cold in here</span></div>
         <h1>Heat that holds through a <em>Jersey January.</em></h1>
-        <p class="lead">Residential and commercial HVAC for Northern New Jersey. Over 25 years of experience, and every job is licensed, insured and guaranteed.</p>
+        <p class="lead">Heating, cooling and custom ductwork for homes and businesses across Northern New Jersey.</p>
         <div class="cta">
           <a class="btn hot" href="estimate.html">Get a Free Estimate</a>
           <a class="btn line" href="tel:+12019366886">(201) 936-6886</a>
-        </div>
-        <div class="facts">
-          <div><b>25+ years</b>Serving New Jersey</div>
-          <div><b>Licensed &amp; insured</b>Every job guaranteed</div>
-          <div><b>Homes &amp; businesses</b>Residential and commercial</div>
         </div>
       </div>
       <div class="dialwrap" id="dialwrap" aria-hidden="true">
@@ -364,91 +299,33 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="row">
-  <span>Heating</span><span>Air conditioning</span><span>Custom ductwork</span><span>Sheet metal fabrication</span><span>Exhaust hoods</span><span>Humidification</span><span>New construction</span><span>Energy upgrades</span>
-  <span>Heating</span><span>Air conditioning</span><span>Custom ductwork</span><span>Sheet metal fabrication</span><span>Exhaust hoods</span><span>Humidification</span><span>New construction</span><span>Energy upgrades</span>
-</div></div>
-
-<section class="s why">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <div><div class="kicker">Why choose us</div><h2>Your trusted HVAC contractor in New Jersey.</h2></div>
-      <p>One team for your home or your business, from a no-heat call in January to a full commercial build-out.</p>
+<section class="s why" id="why">
+  <div class="wrap why-grid">
+    <div data-reveal>
+      <div class="kicker">Why choose us</div>
+      <div class="yr"><b>25+</b><span>Years of<br>experience</span></div>
+      <h2>Your trusted HVAC contractor in New Jersey.</h2>
     </div>
-    <div class="why-grid">
-      <div class="card" data-reveal><div class="big">25+</div><h3>Years of experience</h3><p>Decades of hands-on work for homes and businesses across New Jersey.</p></div>
-      <div class="card" data-reveal><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Licensed, insured &amp; guaranteed</h3><p>Every job is fully backed and done to strict safety and quality standards.</p></div>
-      <div class="card" data-reveal><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6-4 6 4v11"/><path d="M15 21V4h6v17"/><path d="M7 21v-5h4v5"/></svg></div><h3>Residential &amp; commercial</h3><p>Heating, AC, installs and specialized commercial systems like exhaust hoods.</p></div>
-    </div>
+    <ul class="points">
+      <li data-reveal><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><h3>Licensed, insured &amp; guaranteed</h3><p>Every job is fully backed.</p></div></li>
+      <li data-reveal><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6-4 6 4v11"/><path d="M15 21V4h6v17"/><path d="M7 21v-5h4v5"/></svg></div><div><h3>Homes and businesses</h3><p>From a no-heat call to a full commercial build-out.</p></div></li>
+      <li data-reveal><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h9a4 4 0 0 1 4 4v10"/><path d="M2 14h5a2 2 0 0 1 2 2v6"/><path d="M15 12h7"/></svg></div><div><h3>Our own sheet metal shop</h3><p>Ductwork built to measure, not pulled off a shelf.</p></div></li>
+    </ul>
   </div>
 </section>
 
 <section class="s" id="services">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <div><div class="kicker">Our services</div><h2>HVAC services in New Jersey and nearby towns.</h2></div>
-      <p>Repairs, tune-ups and full installs, plus the custom sheet metal most HVAC companies have to send out.</p>
-    </div>
+    <div class="head" data-reveal><div><div class="kicker">Our services</div><h2>What we do.</h2></div></div>
     <div class="svc-grid">
-      <div class="svc" data-reveal><span class="n">01</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.6-5.7-3.6-8.9-.8 1.6-1.9 2.6-3 3C12.7 6.4 11.5 4 9 2c.3 3.7-4 6.4-4 11.4C5 19.3 8 22 12 22z"/></svg><h3>Heating</h3><p>Furnace and heating system repair, maintenance and installation to keep you warm all winter.</p></div>
-      <div class="svc" data-reveal><span class="n">02</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg><h3>Air conditioning</h3><p>Fast AC repair, tune-ups and installation, so the hottest months stay comfortable.</p></div>
-      <div class="svc" data-reveal><span class="n">03</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><h3>New construction &amp; retrofit</h3><p>Complete HVAC for new builds, and upgrades that bring older homes up to date.</p></div>
-      <div class="svc" data-reveal><span class="n">04</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.3z"/></svg><h3>Humidification</h3><p>Humidity control for homes and businesses, for healthier and more comfortable air.</p></div>
-      <div class="svc" data-reveal><span class="n">05</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Energy efficiency upgrades</h3><p>Smart improvements that lower energy bills and help your system run better.</p></div>
-      <div class="svc feat" data-reveal><span class="n">06</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><path d="M3 12h18M8 7v10M16 7v10"/></svg><h3>Custom sheet metal fabrication</h3><p>Metalwork built in our own shop to fit your system exactly.</p></div>
-      <div class="svc feat" data-reveal><span class="n">07</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h9a4 4 0 0 1 4 4v10"/><path d="M2 14h5a2 2 0 0 1 2 2v6"/><path d="M15 12h7"/></svg><h3>Custom ductwork</h3><p>Ducts designed and installed for strong, even airflow in every room.</p></div>
-      <div class="svc" data-reveal><span class="n">08</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v5l5 6H4l5-6z"/><path d="M6 17h12M8 21h8"/></svg><h3>Ventilation &amp; exhaust hoods</h3><p>Kitchen exhaust hoods and ventilation for restaurants and industrial spaces.</p></div>
-    </div>
-    <div class="center" data-reveal><a class="btn hot" href="estimate.html">Get a Free Estimate</a></div>
-  </div>
-</section>
-
-<section class="s shop" id="shop">
-  <div class="wrap head">
-    <div><div class="kicker">From our shop to your space</div><h2>From flat sheet metal to warm air in the room.</h2></div>
-    <div class="arrows"><button id="rPrev" aria-label="Previous photos">&larr;</button><button id="rNext" aria-label="Next photos">&rarr;</button></div>
-  </div>
-  <div class="reel" id="reel">
-    <div class="track" id="track">
-      <article class="slide"><figure><img src="img/shop-brake-2.jpg" alt="Bending sheet metal on the brake in the All Seasons shop" loading="lazy" decoding="async"><span class="n">01</span></figure><h3>Bent in our own shop</h3><p>We cut and fold our own sheet metal on the brake.</p></article>
-      <article class="slide"><figure><img src="img/shop-seamer.jpg" alt="Closing a seam on custom ductwork" loading="lazy" decoding="async"><span class="n">02</span></figure><h3>Sealed seam by seam</h3><p>Every joint gets closed tight before it leaves the shop.</p></article>
-      <article class="slide"><figure><img src="img/job-ductwork-install.jpg" alt="Large ductwork being installed in a commercial building" loading="lazy" decoding="async"><span class="n">03</span></figure><h3>Hung on site</h3><p>Big runs for commercial spaces, installed by our crew.</p></article>
-      <article class="slide"><figure><img src="img/job-commercial-interior.jpg" alt="Ductwork in a commercial building under construction" loading="lazy" decoding="async"><span class="n">04</span></figure><h3>Laid out before the walls close</h3><p>We plan the runs so each room gets the air it needs.</p></article>
-      <article class="slide"><figure><img src="img/roof-curb.jpg" alt="Custom sheet metal curb on a commercial roof" loading="lazy" decoding="async"><span class="n">05</span></figure><h3>Curbs and roof work</h3><p>Custom curbs, sealed so nothing leaks.</p></article>
-      <article class="slide"><figure><img src="img/roof-ducts.jpg" alt="Insulated ductwork on a commercial roof" loading="lazy" decoding="async"><span class="n">06</span></figure><h3>Insulated rooftop duct</h3><p>Wrapped to hold temperature through a Jersey winter.</p></article>
-      <article class="slide"><figure><img src="img/job-rooftop-condenser.jpg" alt="Rooftop condenser after installation" loading="lazy" decoding="async"><span class="n">07</span></figure><h3>Started and tested</h3><p>We check pressures and airflow before we leave.</p></article>
-      <article class="slide"><figure><img src="img/job-kitchen-hood.jpg" alt="Stainless steel exhaust hood in a commercial kitchen" loading="lazy" decoding="async"><span class="n">08</span></figure><h3>Kitchen exhaust hoods</h3><p>Ventilation built for busy commercial kitchens.</p></article>
-      <article class="slide"><figure><img src="img/van-new.jpg" alt="All Seasons HVAC service van" loading="lazy" decoding="async"><span class="n">09</span></figure><h3>On the road to you</h3><p>Our own vans and our own crew.</p></article>
-    </div>
-  </div>
-  <div class="reel-bar"><i id="reelBar"></i></div>
-</section>
-
-<section class="s" id="how">
-  <div class="wrap">
-    <div class="head" data-reveal style="justify-content:center;text-align:center"><div><div class="kicker">How it works</div><h2 style="margin-inline:auto">Three steps back to comfortable.</h2></div></div>
-    <div class="steps">
-      <div class="step" data-reveal><div class="dot">1</div><h3>Contact us</h3><p>Call or request a free estimate, and tell us what's going on with your heating or cooling.</p></div>
-      <div class="step" data-reveal><div class="dot">2</div><h3>Get your estimate</h3><p>We look at your home or business and give you a clear, upfront quote. No surprises.</p></div>
-      <div class="step" data-reveal><div class="dot">3</div><h3>Enjoy reliable comfort</h3><p>Our licensed technicians do the work right, backed by our full guarantee.</p></div>
-    </div>
-    <div class="center" data-reveal><a class="btn hot" href="estimate.html">Start your free estimate</a></div>
-  </div>
-</section>
-
-<section class="s about" id="about">
-  <div class="wrap about-grid">
-    <figure data-reveal><img src="img/van-new.jpg" alt="All Seasons HVAC van with the company logo" loading="lazy" decoding="async"></figure>
-    <div data-reveal>
-      <div class="kicker">About us</div>
-      <h2>More than 25 years serving New Jersey.</h2>
-      <p>All Seasons HVAC and Home Improvements has built its name on honest work and reliable service. We give clear recommendations and install systems that last, so staying comfortable never turns into a hassle.</p>
-      <p>We also run our own sheet metal shop. Ductwork, curbs and fittings get built to measure for your job instead of pulled off a shelf.</p>
-      <div class="values">
-        <div><i></i><p><b>Integrity</b><span>We recommend only what your home or business truly needs. Never unnecessary work.</span></p></div>
-        <div><i></i><p><b>Transparency</b><span>Clear pricing and honest answers at every step of the project.</span></p></div>
-        <div><i></i><p><b>Quality workmanship</b><span>Work built to last, backed by our guarantee.</span></p></div>
-      </div>
+      <div class="svc" data-reveal><span class="n">01</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.6-5.7-3.6-8.9-.8 1.6-1.9 2.6-3 3C12.7 6.4 11.5 4 9 2c.3 3.7-4 6.4-4 11.4C5 19.3 8 22 12 22z"/></svg><h3>Heating</h3><p>Furnace and heating repair, tune-ups and installs.</p></div>
+      <div class="svc" data-reveal><span class="n">02</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg><h3>Air conditioning</h3><p>AC repair, tune-ups and installs.</p></div>
+      <div class="svc" data-reveal><span class="n">03</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><h3>New construction &amp; retrofit</h3><p>Full systems for new builds and older homes.</p></div>
+      <div class="svc" data-reveal><span class="n">04</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.3z"/></svg><h3>Humidification</h3><p>Healthier, more comfortable air.</p></div>
+      <div class="svc" data-reveal><span class="n">05</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Energy efficiency upgrades</h3><p>Lower bills and a system that runs better.</p></div>
+      <div class="svc feat" data-reveal><span class="n">06</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><path d="M3 12h18M8 7v10M16 7v10"/></svg><h3>Custom sheet metal</h3><p>Built in our own shop to fit your system.</p></div>
+      <div class="svc feat" data-reveal><span class="n">07</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h9a4 4 0 0 1 4 4v10"/><path d="M2 14h5a2 2 0 0 1 2 2v6"/><path d="M15 12h7"/></svg><h3>Custom ductwork</h3><p>Strong, even airflow in every room.</p></div>
+      <div class="svc" data-reveal><span class="n">08</span><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v5l5 6H4l5-6z"/><path d="M6 17h12M8 21h8"/></svg><h3>Ventilation &amp; exhaust hoods</h3><p>For restaurants and commercial kitchens.</p></div>
     </div>
   </div>
 </section>
@@ -456,37 +333,27 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
 <section class="s areas" id="areas">
   <img class="bgmark" src="img/logo-mark.png" alt="" loading="lazy">
   <div class="wrap areas-grid">
-    <div data-reveal>
-      <div class="kicker">Service areas</div>
-      <h2>Proudly serving Northern New Jersey.</h2>
-      <p>Homes and businesses in these towns and the communities around them.</p>
-    </div>
+    <div data-reveal><div class="kicker">Service areas</div><h2>Proudly serving Northern New Jersey.</h2></div>
     <div data-reveal>
       <div class="towns"><span>Paramus</span><span>Rutherford</span><span>Ramsey</span><span>Fort Lee</span><span>Wayne</span><span>Morristown</span><span>Kearny</span></div>
-      <p class="more">Don't see your town? Call <a href="tel:+12019366886">(201) 936-6886</a> and ask.</p>
+      <p class="more">Don't see your town? Call <a href="tel:+12019366886">(201) 936-6886</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="s" id="work">
   <div class="wrap">
-    <div class="head" data-reveal>
-      <div><div class="kicker">Image gallery</div><h2>Our work in action.</h2></div>
-      <p>Real jobs from our crew. Tap a photo to look closer.</p>
-    </div>
+    <div class="head" data-reveal><div><div class="kicker">Real jobs</div><h2>Our work in action.</h2></div></div>
     <div class="gallery" id="gal">
-      <button class="wide" data-reveal><img src="img/job-commercial-interior.jpg" alt="Commercial build-out with new ductwork" loading="lazy" decoding="async"><span>Commercial build-out</span></button>
-      <button class="tall" data-reveal><img src="img/roof-curb.jpg" alt="Custom rooftop curb" loading="lazy" decoding="async"><span>Rooftop curb</span></button>
-      <button data-reveal><img src="img/job-rooftop-condenser.jpg" alt="Rooftop condenser" loading="lazy" decoding="async"><span>Rooftop condenser</span></button>
-      <button data-reveal><img src="img/mini-split.jpg" alt="Mini-split outdoor unit" loading="lazy" decoding="async"><span>Mini-split</span></button>
-      <button class="tall" data-reveal><img src="img/job-balcony-ac.jpg" alt="AC units installed on a multi-family building" loading="lazy" decoding="async"><span>Multi-family AC</span></button>
-      <button class="wide" data-reveal><img src="img/job-ductwork-install.jpg" alt="Large ductwork install" loading="lazy" decoding="async"><span>Ductwork install</span></button>
-      <button data-reveal><img src="img/rooftop-unit.jpg" alt="Commercial rooftop unit" loading="lazy" decoding="async"><span>Rooftop unit</span></button>
-      <button data-reveal><img src="img/commercial-ductwork.jpg" alt="Ductwork in a commercial space" loading="lazy" decoding="async"><span>Commercial ductwork</span></button>
-      <button data-reveal><img src="img/job-kitchen-hood.jpg" alt="Commercial kitchen exhaust hood" loading="lazy" decoding="async"><span>Exhaust hood</span></button>
-      <button class="wide" data-reveal><img src="img/van-old.jpg" alt="All Seasons service van" loading="lazy" decoding="async"><span>Our vans</span></button>
+      <button data-reveal><img src="img/job-ductwork-install.jpg" alt="Large ductwork install in a commercial building" loading="lazy" decoding="async"><span>Ductwork install</span></button>
+      <button data-reveal><img src="img/condenser.jpg" alt="AC condenser being serviced" loading="lazy" decoding="async"><span>AC condenser</span></button>
+      <button data-reveal><img src="img/job-commercial-interior.jpg" alt="Commercial build-out with new ductwork" loading="lazy" decoding="async"><span>Commercial build-out</span></button>
+      <button data-reveal><img src="img/mini-split.jpg" alt="Ductless mini-split outdoor unit" loading="lazy" decoding="async"><span>Ductless mini-split</span></button>
+      <button data-reveal><img src="img/roof-ducts.jpg" alt="Insulated ductwork on a commercial roof" loading="lazy" decoding="async"><span>Rooftop ductwork</span></button>
+      <button data-reveal><img src="img/job-balcony-ac.jpg" alt="AC units installed on a multi-family building" loading="lazy" decoding="async"><span>Multi-family AC</span></button>
+      <button data-reveal><img src="img/job-kitchen-hood.jpg" alt="Commercial kitchen exhaust hood" loading="lazy" decoding="async"><span>Kitchen exhaust hood</span></button>
+      <button data-reveal><img src="img/job-rooftop-condenser.jpg" alt="Rooftop condenser after installation" loading="lazy" decoding="async"><span>Rooftop AC</span></button>
     </div>
-    <div class="socials" data-reveal><a href="https://www.instagram.com/allseasonshvacllc" target="_blank" rel="noopener">Instagram @allseasonshvacllc &rarr;</a><a href="https://www.tiktok.com/@allseasonshvacllc" target="_blank" rel="noopener">TikTok @allseasonshvacllc &rarr;</a></div>
   </div>
 </section>
 
@@ -500,55 +367,18 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
     </div>
   </div>
 </section>
-
-<section class="s faq">
-  <div class="wrap faq-grid">
-    <div data-reveal>
-      <div class="kicker">FAQs</div>
-      <h2>Questions we hear a lot.</h2>
-      <p class="lead">Still have questions? Call us or start a free estimate and we'll get back to you.</p>
-      <a class="btn hot" href="estimate.html">Get a Free Estimate</a>
-    </div>
-    <div data-reveal>
-      <details open><summary>Do you serve both homes and businesses?</summary><p>Yes. We do full residential and commercial HVAC, including specialized commercial systems like ventilation exhaust hoods.</p></details>
-      <details><summary>Are you licensed and insured?</summary><p>Yes. All work is fully licensed, insured and backed by our guarantee.</p></details>
-      <details><summary>Do you handle new installations and repairs?</summary><p>Yes. We do both new installations and repairs for heating and air conditioning systems.</p></details>
-      <details><summary>How much experience do you have?</summary><p>All Seasons HVAC has served the New Jersey community for more than 25 years.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="s contact" id="contact">
-  <div class="wrap contact-grid">
-    <div data-reveal>
-      <div class="kicker">Get in touch</div>
-      <h2>Ready to get comfortable again?</h2>
-      <p>Answer four quick questions or call us. For a home with no heat, calling is fastest.</p>
-      <a class="phone" href="tel:+12019366886">(201) 936-6886</a>
-      <a class="mail" href="mailto:allseasonshvacllc@gmail.com">allseasonshvacllc@gmail.com</a>
-    </div>
-    <div class="startbox" data-reveal>
-      <div class="kicker">Free estimate &middot; about a minute</div>
-      <h3>What kind of place is it?</h3>
-      <div class="pcards">
-        <a href="estimate.html?p=home"><b>Home</b><span>House, townhouse</span></a>
-        <a href="estimate.html?p=apartment"><b>Apartment or condo</b><span>Owner, renter or landlord</span></a>
-        <a href="estimate.html?p=office"><b>Office or studio</b><span>Suites, studios, small offices</span></a>
-        <a href="estimate.html?p=restaurant"><b>Restaurant or retail</b><span>Kitchens, shops, salons</span></a>
-        <a href="estimate.html?p=commercial"><b>Commercial building</b><span>Rooftops, build-outs, warehouses</span></a>
-        <a href="estimate.html?p=other"><b>Something else</b><span>Tell us in the notes</span></a>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
+    <div class="endcta">
+      <h2>Free estimate in about a minute.</h2>
+      <div class="ebtns"><a class="btn hot" href="estimate.html">Get a Free Estimate</a><a class="btn line" href="tel:+12019366886">(201) 936-6886</a></div>
+    </div>
     <div class="foot">
       <div>
         <a class="badge" href="#top"><img src="img/logo-mark.png" alt="" loading="lazy"><span class="wm">All Seasons <b>Hvac</b></span></a>
-        <p>All Seasons HVAC and Home Improvements. Residential and commercial HVAC contractor serving Northern New Jersey for more than 25 years.</p>
+        <p>Residential and commercial HVAC in Northern New Jersey for more than 25 years.</p>
       </div>
       <div><h4>Contact</h4><ul><li><a href="tel:+12019366886">(201) 936-6886</a></li><li><a href="mailto:allseasonshvacllc@gmail.com">allseasonshvacllc@gmail.com</a></li><li><a href="estimate.html">Get a free estimate</a></li></ul></div>
       <div><h4>Follow us</h4><ul><li><a href="https://www.instagram.com/allseasonshvacllc" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@allseasonshvacllc" target="_blank" rel="noopener">TikTok</a></li></ul></div>
@@ -647,7 +477,7 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
 
   /* bottom wave: path computed once, CSS slides it */
   (()=>{let d='';for(let x=0;x<=2880;x+=24){const y=42+Math.sin(x/2880*Math.PI*8)*12+Math.sin(x/2880*Math.PI*16)*5;d+=(x?'L':'M')+x+' '+y.toFixed(1);}
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 80" preserveAspectRatio="none"><defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset=".25" stop-color="#ffc35a"/><stop offset=".5" stop-color="#F15A24"/><stop offset=".75" stop-color="#ffc35a"/><stop offset="1" stop-color="#5b9bff"/></linearGradient></defs><path d="${d} L2880 80 L0 80 Z" fill="#001C6B"/><path d="${d}" fill="none" stroke="url(#hw)" stroke-width="3"/></svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 80" preserveAspectRatio="none"><defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset=".25" stop-color="#ffc35a"/><stop offset=".5" stop-color="#F15A24"/><stop offset=".75" stop-color="#ffc35a"/><stop offset="1" stop-color="#5b9bff"/></linearGradient></defs><path d="${d} L2880 80 L0 80 Z" fill="#F0F4FA"/><path d="${d}" fill="none" stroke="url(#hw)" stroke-width="3"/></svg>`;
     $('hwave').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;})();
 
   /* ================= season rail ================= */
@@ -692,38 +522,11 @@ footer{background:#070c18;color:#9aa3bb;padding:50px 0 40px;font-size:.9rem}
   measure(); drawRail(0); onScroll();
   addEventListener('load',()=>{ docMax=Math.max(1,document.documentElement.scrollHeight-innerHeight); });
 
-  /* ================= photo reel: transform-based, runs only while on screen ================= */
-  const reel=$('reel'), track=$('track'), rBar=$('reelBar');
-  track.innerHTML+=track.innerHTML;
-  track.querySelectorAll('.slide').forEach((s,i)=>{ if(i>=9) s.setAttribute('aria-hidden','true'); });
-  let half=1, slideW=1, pos=0, jumpTo=null, drag=null, moved=0, pauseUntil=0, hover=false, rRaf=0, rLast=0, rVisible=false;
-  const rMeasure=()=>{ half=Math.max(1,track.scrollWidth/2); slideW=Math.max(1,track.querySelector('.slide').offsetWidth+22); };
-  rMeasure(); addEventListener('resize',rMeasure);
-  const wrap=v=>((v%half)+half)%half;
-  function rFrame(t){
-    const dt=Math.min(64,t-rLast); rLast=t;
-    if(jumpTo!==null){ pos+=(jumpTo-pos)*(1-Math.pow(.84,dt/16.7)); if(Math.abs(jumpTo-pos)<.5){ pos=jumpTo; jumpTo=null; } }
-    else if(!drag && !reduce && t>pauseUntil) pos+=(hover?.25:.6)*dt/16.7;
-    const w=wrap(pos); if(jumpTo===null) pos=w;
-    track.style.transform=`translate3d(${(-w).toFixed(1)}px,0,0)`;
-    rBar.style.transform=`translateX(${(w/half*400).toFixed(1)}%)`;
-    rRaf=rVisible?requestAnimationFrame(rFrame):0;
-  }
-  new IntersectionObserver(es=>{ rVisible=es[0].isIntersecting; if(rVisible) rMeasure(); if(rVisible&&!rRaf){ rLast=performance.now(); rRaf=requestAnimationFrame(rFrame);} }).observe(reel);
-  reel.addEventListener('mouseenter',()=>hover=true); reel.addEventListener('mouseleave',()=>hover=false);
-  reel.addEventListener('pointerdown',e=>{ drag={x:e.clientX,p:pos,id:e.pointerId}; moved=0; jumpTo=null; reel.classList.add('drag'); });
-  addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.x; moved=Math.max(moved,Math.abs(dx)); pos=drag.p-dx; });
-  const endDrag=()=>{ if(!drag) return; drag=null; reel.classList.remove('drag'); pauseUntil=performance.now()+2200; };
-  addEventListener('pointerup',endDrag); addEventListener('pointercancel',endDrag);
-  const jump=dir=>{ pauseUntil=performance.now()+3500; const base=jumpTo??pos; jumpTo=Math.round((base+dir*slideW)/slideW)*slideW; };
-  $('rPrev').addEventListener('click',()=>jump(-1)); $('rNext').addEventListener('click',()=>jump(1));
-
   /* ================= lightbox ================= */
   const lb=$('lb');
   const openLb=img=>{ lb.querySelector('img').src=img.src; lb.querySelector('img').alt=img.alt; lb.querySelector('p').textContent=img.alt; lb.showModal(); };
   lb.addEventListener('click',()=>lb.close());
   document.querySelectorAll('#gal button').forEach(b=>b.addEventListener('click',()=>openLb(b.querySelector('img'))));
-  reel.addEventListener('click',e=>{ const s=e.target.closest('.slide'); if(s&&moved<6) openLb(s.querySelector('img')); });
 
   /* ================= reveal on scroll ================= */
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
