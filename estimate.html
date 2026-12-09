@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Request Service | All Seasons HVAC | Ridgefield, NJ</title>
-<meta name="description" content="Tell us about your place and what you need help with. Heating, cooling, ductwork and refrigeration across North Jersey.">
+<title>Free Estimate | All Seasons HVAC and Home Improvements</title>
+<meta name="description" content="Tell us about your place and what you need help with. Heating, cooling, ductwork and sheet metal across Northern New Jersey.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Montserrat:wght@700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1b2333;--navy:#16226b;--accent:#ea6a1c;--ink:#0c1433;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.06);--c:#ff8a3a;
   --wide:"Archivo",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif}
@@ -17,15 +18,17 @@ a{color:inherit}
 .page{display:grid;grid-template-columns:44% 56%;min-height:100vh}
 
 /* left: photo panel */
-.side{position:sticky;top:0;height:100vh;overflow:hidden;padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between}
-.side img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(var(--gs,1)) saturate(var(--sat,1)) contrast(var(--ct,1)) brightness(var(--br,.55));transition:filter 1s ease}
+.side{position:sticky;top:0;height:100vh;overflow:hidden;padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(36px,7vh,80px)}
+.talk{margin-top:auto}
+.side img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;filter:grayscale(var(--gs,1)) saturate(var(--sat,1)) contrast(var(--ct,1)) brightness(var(--br,.55));transition:filter 1s ease}
 .side::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,35,51,.55),rgba(27,35,51,.15) 40%,rgba(27,35,51,.92)),linear-gradient(90deg,transparent 60%,var(--bg))}
 .side>*:not(img){position:relative;z-index:2}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 900 1.2rem var(--wide);font-stretch:118%}
-.brand svg{width:40px;height:40px}.brand span{color:#ff7a3d}
+.brand{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;text-decoration:none;background:#fff;border-radius:14px;padding:7px 16px 7px 7px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.brand img{width:40px;height:40px}
+.wm{font-family:"Montserrat",var(--body);font-weight:700;font-size:1.12rem;color:#001C6B;white-space:nowrap}.wm b{color:#F15A24;font-weight:700}
 .side h1{font:italic 900 clamp(2.4rem,4.4vw,4rem)/1 var(--wide);font-stretch:112%;margin-bottom:22px}
 .side h1 em{color:var(--c);font-style:italic;transition:color .8s}
-.side ul{list-style:none;display:grid;gap:10px;color:rgba(255,255,255,.85)}
+.side ul{list-style:none;display:grid;gap:10px;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
 .side li::before{content:"✓";color:var(--c);font-weight:700;margin-right:10px;transition:color .8s}
 .talk{color:rgba(255,255,255,.65)}.talk a{color:#fff;font-weight:700;text-decoration:none}
 
@@ -86,17 +89,17 @@ input:focus,textarea:focus{outline:none;border-color:var(--c)}
 <body>
 <div class="page">
   <aside class="side">
-    <img class="bg" src="img/vans.jpg" alt="">
-    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"></svg>All Seasons <span>HVAC</span></a>
+    <img class="bg" src="img/van-new.jpg" alt="">
+    <a class="brand" href="index.html" aria-label="All Seasons HVAC and Home Improvements, back to the website"><img src="img/logo-mark.png" width="40" height="40" alt=""><span class="wm">All Seasons <b>Hvac</b></span></a>
     <div>
       <h1>Tell us what's going on. <em>We'll call you back.</em></h1>
       <ul>
         <li>Homes, apartments, offices and businesses</li>
-        <li>Heating, cooling, ductwork and refrigeration</li>
-        <li>Our own sheet metal shop in Ridgefield</li>
+        <li>Heating, cooling, ductwork and sheet metal</li>
+        <li>25+ years. Licensed, insured and guaranteed</li>
       </ul>
     </div>
-    <p class="talk">Rather talk? <a href="tel:+12019366886">201-936-6886</a></p>
+    <p class="talk">Rather talk? <a href="tel:+12019366886">(201) 936-6886</a></p>
   </aside>
 
   <main class="main">
@@ -124,19 +127,22 @@ input:focus,textarea:focus{outline:none;border-color:var(--c)}
       <p class="sub">Pick everything that applies.</p>
       <div id="needs">
         <div class="group"><h3><i style="background:#ff8a3a"></i>Heating</h3><div class="chips">
-          <button class="chip">Furnace</button><button class="chip">Boiler</button><button class="chip">Central heating</button>
-          <button class="chip">Heat pump</button><button class="chip">Radiators or baseboard heat</button><button class="chip">No heat right now</button>
+          <button class="chip">Furnace</button><button class="chip">Boiler</button><button class="chip">Heat pump</button>
+          <button class="chip">Central heating</button><button class="chip">Radiators or baseboard heat</button><button class="chip">No heat right now</button>
         </div></div>
-        <div class="group"><h3><i style="background:#7cc4ff"></i>Cooling</h3><div class="chips">
+        <div class="group"><h3><i style="background:#7cc4ff"></i>Air conditioning</h3><div class="chips">
           <button class="chip">Central air</button><button class="chip">Ductless mini-split</button><button class="chip" data-for="biz">Rooftop unit</button>
           <button class="chip">AC not cooling</button>
         </div></div>
-        <div class="group"><h3><i style="background:#c9d3df"></i>Air &amp; ductwork</h3><div class="chips">
-          <button class="chip">New ductwork</button><button class="chip">Duct repair or leaks</button><button class="chip">Ventilation</button>
+        <div class="group"><h3><i style="background:#9fe0e6"></i>Air quality &amp; ventilation</h3><div class="chips">
+          <button class="chip">Humidification</button><button class="chip">Ventilation</button>
           <button class="chip" data-for="kitchen">Kitchen exhaust hood</button><button class="chip" data-for="kitchen">Make-up air</button>
         </div></div>
-        <div class="group" data-for="kitchen"><h3><i style="background:#9fe0e6"></i>Refrigeration</h3><div class="chips">
-          <button class="chip">Walk-in cooler or freezer</button><button class="chip">Reach-in or display cases</button>
+        <div class="group"><h3><i style="background:#c9d3df"></i>Ductwork &amp; sheet metal</h3><div class="chips">
+          <button class="chip">New ductwork</button><button class="chip">Duct repair or leaks</button><button class="chip">Custom sheet metal</button>
+        </div></div>
+        <div class="group"><h3><i style="background:#ffc35a"></i>Projects &amp; upgrades</h3><div class="chips">
+          <button class="chip">New construction</button><button class="chip">Retrofit an older system</button><button class="chip">Energy efficiency upgrade</button>
         </div></div>
         <div class="group"><h3><i style="background:#fff"></i>Other</h3><div class="chips">
           <button class="chip">Thermostat</button><button class="chip">Tune-up or maintenance</button><button class="chip">Not sure, something feels off</button>
@@ -158,7 +164,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--c)}
         <button class="chip" data-urgent>Today, it's urgent</button><button class="chip">This week</button>
         <button class="chip">This month</button><button class="chip">Just getting prices</button>
       </div></div>
-      <div class="urgent" id="urgent">No heat or no cooling right now? Calling is fastest.<a href="tel:+12019366886">Call 201-936-6886</a></div>
+      <div class="urgent" id="urgent">No heat or no cooling right now? Calling is fastest.<a href="tel:+12019366886">Call (201) 936-6886</a></div>
       <div class="err" id="err3"></div>
       <div class="nav"><button class="btn back" data-back>&larr; Back</button><button class="btn go" data-next="3">Continue &rarr;</button></div>
     </section>
@@ -182,7 +188,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--c)}
     <!-- done -->
     <section class="step" data-step="5">
       <h2>Got it. We'll call you soon.</h2>
-      <p class="sub">Here's what you sent. If it's urgent, call the shop at <a href="tel:+12019366886" style="font-weight:700">201-936-6886</a>.</p>
+      <p class="sub">Here's what you sent. If it's urgent, call us at <a href="tel:+12019366886" style="font-weight:700">(201) 936-6886</a>.</p>
       <dl class="recap" id="recap"></dl>
       <a class="btn back" href="index.html">&larr; Back to the website</a>
       <p class="note">Preview only: nothing was sent. On the live site this request is saved and goes straight to the shop.</p>
@@ -193,17 +199,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--c)}
 <script>
 (() => {
   const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* logo mark (same as the homepage) */
-  const blues=['#1c2470','#3546a8','#7f8fd6'], reds=['#9e2a24','#d8402c','#ee6b4f'];
-  document.querySelectorAll('svg.mark').forEach(svg=>{
-    const cx=50,cy=64;let h='';
-    for(let i=0;i<3;i++){const r=30-i*8;
-      h+=`<path stroke="${blues[i]}" d="M${cx-r*.5} ${cy-r*1.55} C${cx-r*1.2} ${cy-r*.7} ${cx-r*1.12} ${cy+r} ${cx} ${cy+r}"/>`;
-      h+=`<path stroke="${reds[i]}" d="M${cx} ${cy+r} C${cx+r*1.12} ${cy+r} ${cx+r*1.2} ${cy-r*.8} ${cx+r*.45} ${cy-r*1.9}"/>`;}
-    h+=`<path stroke="#bfe6f3" d="M${cx} ${cy+6} C${cx-7} ${cy+6} ${cx-7} ${cy-6} ${cx-2} ${cy-14}"/><path stroke="#f7b3a3" d="M${cx} ${cy+6} C${cx+7} ${cy+6} ${cx+7} ${cy-8} ${cx+2} ${cy-18}"/><path stroke="#c9d3df" d="M${cx} ${cy+4} L${cx} ${cy-34}"/>`;
-    svg.innerHTML=`<g transform="rotate(9 50 62)" fill="none" stroke-width="5" stroke-linecap="round">${h}</g>`;
-  });
 
   /* the van photo goes from black & white to its real colours as they move through the steps */
   const NAMES=['Your place','What you need','Timing','Contact','Sent'];
